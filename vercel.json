@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "fastapi",
+  "buildCommand": "npm run build",
+  "regions": ["iad1"],
+  "functions": {
+    "asgi.py": {
+      "maxDuration": 60,
+      "includeFiles": "app/static/**",
+      "excludeFiles": "{frontend/**,tests/**,docs/**,scripts/**,node_modules/**,.local/**,data/**,.env*,.git/**,.vercel/**}"
+    }
+  },
+  "crons": [
+    { "path": "/api/cron/sync", "schedule": "0 11 * * *" }
+  ],
+  "daemons": {
+    "scraper": {
+      "root": ".",
+      "entrypoint": "Dockerfile.worker",
+      "instances": { "iad1": 1 },
+      "resources": { "requests": { "memory": "1Gi" } },
+      "terminationGracePeriodSeconds": 60
+    }
+  }
+}

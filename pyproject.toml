@@ -1,0 +1,29 @@
+[project]
+name = "mdz-home"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi==0.168.0",
+  "starlette>=1.6.0,<2",
+  "uvicorn==0.34.2",
+  "SQLAlchemy==2.0.40",
+  "alembic==1.15.2",
+  "psycopg[binary]==3.2.9",
+  "pydantic-settings==2.9.1",
+  "httpx==0.28.1",
+  "beautifulsoup4==4.15.0",
+  "soupsieve==4.0.0",
+  "protego==0.7.0",
+  "argon2-cffi==23.1.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.vercel]
+entrypoint = "asgi:app"
+
+# Los assets son públicos, pero pasan por FastAPI para conservar los headers
+# de seguridad y no depender de promoción CDN dentro del root del daemon.
+[tool.vercel.fastapi.static]
+cdn = false

@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.venv
+.local
+.vercel
+data
+**/node_modules
+**/__pycache__
+app/static
+tests
+docs
+*.log
